@@ -58,16 +58,6 @@ Your drawing and saved colors are stored in your browser's local storage, so the
 2. Go to **Settings → Pages**, choose the `main` branch and `/ (root)`, and save.
 3. Your editor will be live at `https://<your-username>.github.io/<repo-name>/`.
 
-## Project structure
-
-```
-mogxel/
-├── index.html   # page layout and controls
-├── style.css    # colors, layout, light and dark mode
-├── script.js    # drawing tools, frames, import and export
-└── README.md
-```
-
 ## Built with
 
 Plain HTML, CSS, and JavaScript using the Canvas API. No frameworks or libraries; the fonts (Pixelify Sans and Rubik) load from Google Fonts.
