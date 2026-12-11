@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mogxel</title>
+<meta name="claude:search" content="A free browser pixel art editor in the spirit of Aseprite for making game sprites and tiles. Draw with pencil, eraser, fill bucket and color picker on a zoomable grid, build animation frames with onion skin and a live preview, and export a PNG or a sprite sheet, import existing images to edit, and save or open project files.">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Mogxel</h1>
+<div class="grp"><label>W <input id="w" type="number" min="1" max="256" value="32"></label><label>H <input id="h" type="number" min="1" max="256" value="32"></label><button id="newBtn">New canvas</button></div>
+<div class="grp"><button id="undo" title="Ctrl+Z">Undo</button><button id="redo" title="Ctrl+Y">Redo</button></div>
+<div class="grp"><button id="gridBtn" class="on">Grid</button><label>Zoom <input id="zoom" type="range" min="1" max="40" value="16"></label></div>
+<details class="menu"><summary>File</summary><div class="pop">
+<button id="imp">Import image</button><button id="openP">Open project</button><button id="saveP">Save project</button><hr>
+<label>Export size <select id="scale"><option value="1">1×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+<button id="png">Export PNG (this frame)</button><button id="sheet">Export sprite sheet (all frames)</button>
+</div></details>
+<input id="impF" type="file" accept="image/*" hidden><input id="openF" type="file" accept=".json,application/json" hidden>
+</header>
+<main>
+<aside class="l">
+<section><h2>Tools</h2><div class="tools">
+<button data-t="pen" class="on" title="B">Pencil</button><button data-t="erase" title="E">Eraser</button>
+<button data-t="fill" title="G">Fill</button><button data-t="pick" title="I">Picker</button>
+<button data-t="line" title="L">Line</button><button data-t="rect" title="R">Rect</button>
+</div>
+<label>Brush size <input id="size" type="number" min="1" max="8" value="1"></label>
+<label><input id="mirror" type="checkbox"> Mirror drawing</label></section>
+<section><h2>Color</h2><div class="colrow"><input id="col" type="color" value="#2b2b2b" aria-label="Pick a color"><div id="hex" style="font:500 18px 'Pixelify Sans',monospace"></div></div>
+<button id="keep">Save to my colors</button></section>
+<section><h2>My colors</h2><div class="pal" id="mine"></div><small>Right-click a swatch to remove it.</small></section>
+<section><h2>Palette</h2><div class="pal" id="pal"></div></section>
+<section><small>Right-click on the canvas erases. Keys: B E G I L R, Ctrl+Z, Ctrl+Y.</small></section>
+</aside>
+<div id="stage"><canvas id="cv"></canvas></div>
+<aside class="r">
+<section><h2>Preview</h2><canvas id="prev"></canvas>
+<div class="row"><button id="play" class="on">Pause</button><label>FPS <input id="fps" type="number" min="1" max="30" value="8"></label></div>
+<label><input id="onion" type="checkbox" checked> Onion skin</label></section>
+<section><h2>Frames</h2><button id="addF">Add frame</button><button id="dupF">Duplicate frame</button><button id="delF">Delete frame</button></section>
+<section><small id="info"></small></section>
+</aside>
+</main>
+<div id="frames"></div>
+<script src="script.js"></script></body></html>
